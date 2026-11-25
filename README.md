@@ -56,13 +56,13 @@ Fetch trades using the current-day Tradebook API and filter the response locally
 python fetch_trades.py --date 2026-08-14
 ```
 
-Add `--debug` to print the raw Fyers tradebook response and date-filter counts to stderr while keeping CSV output on stdout:
+Add `--debug` to append the pretty-printed Fyers tradebook response and date-filter details to `trade_fetch_debug.log`. The script prints the log filename to stdout as well as the CSV output:
 
 ```bash
 python fetch_trades.py --date 2026-11-17 --debug
 ```
 
-The debug response may contain personal trade details.
+The debug log may contain personal trade details.
 
 The script reads `FYERS_ACCESS_TOKEN` from `.env` or the environment. You can also provide a token explicitly:
 
@@ -70,7 +70,7 @@ The script reads `FYERS_ACCESS_TOKEN` from `.env` or the environment. You can al
 python fetch_trades.py --date 2026-08-14 --token your_access_token
 ```
 
-The script uses the Fyers SDK `tradebook` API. This API returns current-day trades only; it cannot retrieve a prior date. Override the client ID with `--client-id` when needed.
+The script uses the Fyers SDK `tradebook` API for its current-day trade rows and applies the MCX Symbol Master's `qtyMultiplier` to commodity quantities. Tradebook returns current-day trades only; it cannot retrieve a prior date. Override the client ID with `--client-id` when needed.
 
 ## Fetch historical trades
 
@@ -80,7 +80,7 @@ Use the Trade History API to fetch trades for a past date:
 python fetch_trade_history.py --date 2026-11-13
 ```
 
-The script requests the selected date as both `from_date` and `to_date`, and retrieves all result pages. Add `--debug` to print request and response metadata to stderr while leaving CSV output on stdout:
+The script requests the selected date as both `from_date` and `to_date`, and retrieves all result pages. Add `--debug` to append request and response metadata to `trade_fetch_debug.log`; the log filename is printed to stdout along with the CSV output:
 
 ```bash
 python fetch_trade_history.py --date 2026-11-13 --debug
