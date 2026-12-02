@@ -787,3 +787,11 @@ Maintain distinct logical modules for:
 4. Instrument master.
 5. Trading journal.
 6. Accounting
+
+
+
+## Copilot
+Check if Fyers has API to download the OHLC data for a particular instrument in NSE, BSE and MCX for the specified timeframe. Create a small program to create a small dump of such data. 
+
+## Copilot
+Is there a postman project or soapui project for all the Fyers API? 

@@ -13,6 +13,7 @@ Key files
 - [fyers_refresh.py](fyers_refresh.py): request a new access token with an existing refresh token.
 - [fetch_trades.py](fetch_trades.py): fetch current-day trades and filter them by date.
 - [fetch_trade_history.py](fetch_trade_history.py): fetch historical trades for a date using the Trade History API.
+- [fetch_ohlc.py](fetch_ohlc.py): download historical OHLC candles for one Fyers symbol to CSV.
 - [requirements.txt](requirements.txt): Python dependencies.
 
 ## Setup
@@ -71,6 +72,20 @@ python fetch_trades.py --date 2026-08-14 --token your_access_token
 ```
 
 The script uses the Fyers SDK `tradebook` API for its current-day trade rows and applies the MCX Symbol Master's `qtyMultiplier` to commodity quantities. Tradebook returns current-day trades only; it cannot retrieve a prior date. Override the client ID with `--client-id` when needed.
+
+## Download historical OHLC candles
+
+FYERS provides a Historical Data API through `FyersModel.history()`. It accepts a Fyers symbol (including its exchange prefix), date range, and candle resolution. Use the symbol format shown in the FYERS symbol master, for example:
+
+```powershell
+python fetch_ohlc.py --symbol NSE:SBIN-EQ --resolution 5 --from-date 2026-11-01 --to-date 2026-11-07
+python fetch_ohlc.py --symbol BSE:500325 --resolution D --from-date 2026-11-01 --to-date 2026-11-07 --output bse_daily.csv
+python fetch_ohlc.py --symbol MCX:CRUDEOIL26DECFUT --resolution 15 --from-date 2026-11-01 --to-date 2026-11-07
+```
+
+The script reads `FYERS_CLIENT_ID` and `FYERS_ACCESS_TOKEN` from `.env` or the environment. It writes `timestamp`, `datetime_ist`, `open`, `high`, `low`, `close`, and `volume` to the chosen CSV file. When `--output` is omitted, the filename is generated from the symbol, resolution, and date range. Supported resolutions are 5/10/15/30/45 seconds, 1/2/3/5/10/15/20/30/60/120/240 minutes, daily (`D` or `1D`), weekly (`1W`), and monthly (`1M`).
+
+The app must have FYERS Market Data permission. FYERS limits each request to 100 days for minute resolutions, 366 days for daily/weekly/monthly resolutions, and exposes seconds data for 30 trading days. The script splits larger requested ranges into separate API requests. Actual history depth depends on the FYERS plan and instrument; the current documentation lists a shorter history window for Standard than Prime plans. See the [FYERS Historical Data API docs](https://fyers.in/api-docs/v3/api/market-data/historical-data/) for current limits and availability.
 
 ## Fetch historical trades
 
