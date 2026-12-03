@@ -1,8 +1,22 @@
 import os
 import hashlib
+import argparse
 import requests
 from dotenv import load_dotenv
 
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Refresh a Fyers access token")
+    parser.add_argument("--debug", action="store_true", help="Enable debug output")
+    return parser.parse_args()
+
+
+def debug_print(enabled: bool, message: str) -> None:
+    if enabled:
+        print(f"DEBUG: {message}")
+
+
+args = parse_args()
 load_dotenv()
 
 # Read credentials from .env (or environment)
@@ -16,6 +30,7 @@ if not client_id or not secret_key or not refresh_token:
     raise SystemExit(2)
 
 appIdHash = hashlib.sha256(f"{client_id}:{secret_key}".encode("utf-8")).hexdigest()
+debug_print(args.debug, f"appIdHash={appIdHash}")
 url = "https://api-t1.fyers.in/api/v3/validate-refresh-token"
 payload = {
     "grant_type": "refresh_token",
@@ -25,7 +40,9 @@ payload = {
 }
 
 # POST request to get new access_token
+debug_print(args.debug, f"POST {url}")
 resp = requests.post(url, json=payload)
+debug_print(args.debug, f"Token endpoint returned HTTP {resp.status_code}")
 try:
     response = resp.json()
 except Exception:

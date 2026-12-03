@@ -178,3 +178,21 @@ function Decode-JWT {
 
 # Usage: Decode-JWT $env:FYERS_ACCESS_TOKEN
 ```
+
+
+## To generate Acces Token using Postman. 
+
+1. Start a local python server using the below command.
+python callback_server.py
+
+2. Open the below URL in the chrome browser
+https://api-t1.fyers.in/api/v3/generate-authcode?client_id=P6HD1T9XGZ-100&redirect_uri=http%3A%2F%2Flocalhost%3A80%2Fcallback&response_type=code&state=sample
+
+Login and provide consent.
+
+3. Call back will come to the Python local server which will display the authorization_code. Copy the authorization_code to the Postman call 
+Authentication - OAuth2 - Auth Flow - validate_auth_code
+
+We will get the access_token in the API response. 
+
+4. Update the access_token value in the Authorization header 

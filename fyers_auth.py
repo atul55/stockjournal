@@ -232,6 +232,7 @@ def main() -> None:
     # Make a request to generate_authcode object; this will return a login url
     generateTokenUrl = appSession.generate_authcode()
 
+    debug_print(f"generateTokenUrl={generateTokenUrl} to receive the authorization code...")
 
     debug_print(f"Starting local server on port {port} to receive the authorization code...")
     httpd = run_local_server(port)
@@ -240,7 +241,7 @@ def main() -> None:
 
     # Print and open the URL in the default browser
     # Show the URL so the user can open it even when not in debug mode
-    print(generateTokenUrl)
+    debug_print(f"Opening URL in browser: {generateTokenUrl}")
     try:
         webbrowser.open(generateTokenUrl, new=1)
     except Exception:
