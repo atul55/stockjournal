@@ -795,3 +795,18 @@ Check if Fyers has API to download the OHLC data for a particular instrument in 
 
 ## Copilot
 Is there a postman project or soapui project for all the Fyers API? 
+
+
+## 
+Review the attached excel file. These are my stock and cryto trades. I followed few strategies which required a multiple positions. 
+1. Each type of trades has three sheets -
+    x - Sheet which has all the trades, when it was taken, entry, exit, strategy used, total profit, Total loss and fees. This sheet has a table for each trade strategy containing multiple legs. 
+    x_final - Summary sheet which shows the each trade strategy as a single row with values pulled from x sheet. 
+    x_strategies - Pivot on the x_final which shows the performance of each strategy
+
+2. Ignore the "Algo" sheet. It was not maintained well. 
+
+Analyze my trades and tell me - 
+1. Which strategies are working for me? 
+2. Which strategies are not working for me? 
+3. Build analytics on my trades and give me insights and suggestions. 
